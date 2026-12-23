@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Shoot or Die</title>
+<meta name="description" content="Your street is the map. A camera shooter that runs on your phone.">
+<meta name="theme-color" content="#17130a">
+<meta property="og:title" content="Shoot or Die">
+<meta property="og:description" content="Your street is the map. Beat my score.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://play.divyanshupatel.com/shoot-or-die">
+<meta property="og:image" content="https://play.divyanshupatel.com/shoot-or-die/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<style>
+html,body{margin:0;height:100%;background:#17130a;color:#fff;overflow:hidden;overscroll-behavior:none}
+#load{position:fixed;inset:0;z-index:50;background:#17130a;color:#f6b40e;font-family:Teko,"Arial Narrow",Impact,sans-serif;transition:translate .38s cubic-bezier(.7,0,.8,.4)}
+#load.off{translate:0 -101%;pointer-events:none}
+#load>*{position:absolute;margin:0;line-height:.8}
+#load h1{left:6vw;top:calc(6vw + env(safe-area-inset-top));font-size:clamp(34px,9vmin,64px);font-weight:600;color:#fff}
+#load b{left:5vw;bottom:calc(11vh + 34px);font-size:min(46vw,58vh);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#load b::after{content:"%";font-size:.42em;vertical-align:.62em;margin-left:.06em}
+#load p{left:6vw;bottom:calc(5vh + 34px);font-size:26px;line-height:1.1;color:#fff}
+#bar{left:0;bottom:0;height:34px;width:100%;transform-origin:0 50%;clip-path:inset(0 calc(100% - var(--p,0%)) 0 0);background:repeating-conic-gradient(#f6b40e 0 25%,#fff 0 50%) 0 0/34px 34px;transition:clip-path .25s}
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="hud" hidden></div>
+<main id="ui"></main>
+<div id="toast" role="status"></div>
+<div id="load" role="progressbar" aria-valuemin="0" aria-valuemax="100"><h1>Shoot or Die</h1><b>0</b><p></p><div id="bar"></div></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
