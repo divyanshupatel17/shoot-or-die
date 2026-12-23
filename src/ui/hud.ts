@@ -284,7 +284,7 @@ export class Hud {
     s.width = `${((b.x1 - b.x0) * W) / 2}px`;
     s.height = `${((b.y1 - b.y0) * H) / 2}px`;
     // Close targets reach the top edge: slide their name down so it stays clear of the compass.
-    s.setProperty('--push', `${Math.max(0, Math.min(W, H) * (H > W ? 0.32 : 0.23) - top)}px`);
+    s.setProperty('--push', `${Math.max(0, Math.min(W, H, 560) * (H > W ? 0.32 : 0.23) - top)}px`);
     x.hp.style.scale = `${clamp(hp / 100, 0, 1)} 1`;
     x.aim.style.scale = `${clamp(aim, 0, 1)} 1`;
     if (text !== x.text) { x.text = text; x.name.textContent = text; }
