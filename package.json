@@ -2,6 +2,11 @@
   "name": "shoot-or-die",
   "private": true,
   "version": "0.1.0",
+  "description": "Your street is the map. A first-person shooter that runs in the phone's browser.",
+  "license": "MIT",
+  "author": "Divyanshu Patel (https://divyanshupatel.com)",
+  "homepage": "https://play.divyanshupatel.com/shoot-or-die",
+  "repository": "github:divyanshupatel17/shoot-or-die",
   "type": "module",
   "scripts": {
     "dev": "vite --host",

@@ -197,8 +197,10 @@ export class ViewModel {
     p[1] -= low * 0.26;
     r[0] -= low * 0.75;
 
-    g.root.position.set(p[0], p[1] + k.r * 0.004, p[2] + k.z * 0.55);
-    g.root.rotation.set(r[0] + k.r * 0.028 * (1 - a * 0.6), r[1], r[2] + k.roll);
+    // Not `g`: the gun may have been changed a few lines up, and a new one starts right on top of the camera.
+    const { root } = this.gun;
+    root.position.set(p[0], p[1] + k.r * 0.004, p[2] + k.z * 0.55);
+    root.rotation.set(r[0] + k.r * 0.028 * (1 - a * 0.6), r[1], r[2] + k.roll);
 
     this.flashFor -= dt;
     this.flash.visible = this.flashFor > 0;

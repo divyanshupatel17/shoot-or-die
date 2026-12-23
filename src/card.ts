@@ -42,7 +42,7 @@ export async function drawCard(canvas: HTMLCanvasElement, r: Result, roast: stri
 
   const vs = r.play === 'friend' && o.rival, score = vs ? `${r.kills}:${o.rival!.kills}` : r.score.toLocaleString('en');
   const stamp = o.best && !vs;
-  text(score, x0, stamp ? 500 : 492, stamp ? 330 : 400, { fit: W - M * 2 });
+  text(score, x0, stamp ? 500 : 492, stamp ? (score.length > 5 ? 296 : 330) : 400, { fit: W - M * 2 });
   if (vs) text(`vs ${o.rival!.name}`, x1, 224, 56, { align: end, weight: 500, fit: 430 });
   if (stamp) {
     // A rubber stamp, pressed on slightly crooked.
