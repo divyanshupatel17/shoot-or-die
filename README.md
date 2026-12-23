@@ -19,6 +19,10 @@ Open the "Network" address on a phone on the same Wi-Fi. The certificate is self
 
 Five worlds (Real, Ghost, Blocks, Zombie, Comic), three guns, one shared daily challenge.
 
+## Without the browser bars
+
+`src/shell.ts` handles both ways: the full-screen button (Play also goes full screen unless the player turned it off), and Install, which opens the game from its own icon. iPhones only offer the second, so they get the steps instead.
+
 ## The public website
 
 Lives at https://play.divyanshupatel.com/shoot-or-die. `npm run build:web` puts it in `site/shoot-or-die/`; Vercel runs that on every push to `main` (see `vercel.json`). The play site is a separate Vercel project that forwards `/shoot-or-die` here.

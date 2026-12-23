@@ -2,6 +2,7 @@ import type { Enemy, Engine, Person } from '../engine';
 import { clamp } from '../geom';
 import { t } from '../i18n';
 import type { World } from '../render/look';
+import { canFull, isFull } from '../shell';
 import { store, type Layout } from '../store';
 import { WEAPONS } from '../weapons';
 import { ICON } from './icons';
@@ -22,6 +23,7 @@ export class Hud {
   private editing: ((k: string | null) => void) | null = null;
   selected: string | null = null;
   onPause: () => void = () => {};
+  onFull: () => void = () => {};
 
   constructor(readonly root: HTMLElement, private g: Engine) {
     root.classList.add('rs');
@@ -35,7 +37,7 @@ export class Hud {
       <canvas class="compass" data-r="compass"></canvas><canvas class="radar" data-k="radar" data-r="radar"></canvas>
       <div class="stat" data-k="stat"><span class="t clock" data-r="clock"></span><span class="t score" data-r="score"></span></div>
       <div class="t combo" data-r="combo"></div>
-      ${b('pause', ICON.pause, 'Pause')}${b('world', '', 'World')}
+      ${b('pause', ICON.pause, 'Pause')}${b('world', '', 'World')}${canFull ? b('full', ICON.expand, 'Full screen') : ''}
       ${b('fire2', ICON.fire, 'Fire, left')}${b('heal', `${ICON.heal}<span class="t count" data-r="kits"></span>`, 'Heal')}
       ${b('reload', ICON.reload, 'Reload')}${b('fire', ICON.fire, 'Fire')}${b('scope', ICON.scope, 'Scope')}
       <div class="chips" data-k="chips" data-r="chips"></div>
@@ -46,6 +48,7 @@ export class Hud {
     this.slots = [...root.querySelectorAll<HTMLElement>('.slot')];
     this.movable = [...root.querySelectorAll<HTMLElement>('[data-k]')];
     this.bind();
+    this.bars();
     new ResizeObserver(() => this.place()).observe(root);
   }
 
@@ -105,8 +108,15 @@ export class Hud {
     }
   }
 
+  /** The full-screen button is only there while the browser's bars are, or while buttons are being moved. */
+  bars() {
+    const e = this.root.querySelector<HTMLElement>('.full');
+    if (e) e.hidden = isFull() && !this.editing;
+  }
+
   edit(onSelect: ((k: string | null) => void) | null) {
     this.editing = onSelect;
+    this.bars();
     this.root.classList.toggle('edit', !!onSelect);
     this.select(null);
     this.update();
@@ -153,6 +163,7 @@ export class Hud {
     else if (name === 'gun') g.setGun(i);
     else if (name === 'sight') g.setSight(i);
     else if (name === 'pause') this.onPause();
+    else if (name === 'full') this.onFull();
   }
 
   private bind() {
@@ -174,7 +185,7 @@ export class Hud {
         b.classList.add('press');
         this.held.set(e.pointerId, b);
         if (b.dataset.do!.startsWith('fire')) syncFire();
-        else this.act(b.dataset.do!, Number(b.dataset.i ?? 0));
+        else if (b.dataset.do !== 'full') this.act(b.dataset.do!, Number(b.dataset.i ?? 0));
       }
       if (!b || b.dataset.do!.startsWith('fire')) drags.set(e.pointerId, { x: e.clientX, y: e.clientY });
     });
@@ -192,7 +203,9 @@ export class Hud {
       } else g.turnBy((-dx * 1.5) / Math.max(W, H), (dy * 1.5) / Math.max(W, H));
     });
     const end = (e: PointerEvent) => {
-      this.held.get(e.pointerId)?.classList.remove('press');
+      const b = this.held.get(e.pointerId);
+      b?.classList.remove('press');
+      if (b?.dataset.do === 'full' && e.type === 'pointerup') this.act('full', 0); // browsers only allow it when the finger lifts
       this.held.delete(e.pointerId);
       drags.delete(e.pointerId);
       syncFire();

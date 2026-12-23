@@ -10,6 +10,8 @@ const defaults = {
   finder: 'fast' as 'fast' | 'sharp',
   quality: 'auto' as 'auto' | 'saver' | 'max',
   sfx: 0.8, voice: 1, swear: 'bleep' as 'bleep' | 'full' | 'off',
+  /** Go full screen on Play. Off once the player leaves it with the button. */
+  full: true,
   vibrate: true, shake: true, roast: true, location: false,
   /** Moved or resized buttons, kept apart for sideways and upright play. */
   layouts: { wide: {} as Layout, tall: {} as Layout },

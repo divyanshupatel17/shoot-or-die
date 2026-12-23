@@ -10,6 +10,7 @@ import { Orientation } from './orientation';
 import type { World } from './render/look';
 import { accuracy, verdict, VOICED } from './roast';
 import { roastLine } from './i18n';
+import { canFull, canInstall, install, isFull, onInstallChange, setFull } from './shell';
 import { daily, dareLink, dayOf, readDare, record, save, store, streak, type Dare, type Play, type Store } from './store';
 import { Hud } from './ui/hud';
 import { ICON } from './ui/icons';
@@ -45,10 +46,35 @@ export async function start(loader: Loader, street: Blob, voices: Blob | null) {
   if (!FRIENDS && store.play === 'friend') store.play = 'solo';
 
   const toast = (s: string) => { toastEl.textContent = s; toastEl.classList.add('on'); clearTimeout(toastFor); toastFor = window.setTimeout(() => toastEl.classList.remove('on'), 2600); };
-  const show = (html: string) => { ui.innerHTML = html; };
+  const show = (html: string) => { ui.innerHTML = html; paintFull(); };
   const on = (s: string, f: (e: HTMLElement) => void) => ui.querySelectorAll<HTMLElement>(s).forEach((e) => e.addEventListener('click', () => f(e)));
   const inGame = (yes: boolean) => { hudRoot.hidden = !yes; if (yes) { hud.place(); hud.refresh(); } };
   ui.addEventListener('pointerdown', (e) => { if ((e.target as Element).closest('button')) { g.sound.unlock(); g.sound.click(2400, 0.16); buzz('tap'); } });
+
+  // ---- full screen and install ----
+
+  const fullButton = (cls: string) => (canFull ? `<button class="${cls}" data-a="full"></button>` : '');
+  const installButton = (cls: string) => (canInstall() ? `<button class="${cls}" data-a="install">${cls === 'get' ? `${ICON.install}<span><b>${t('install')}</b><small>${t('installInfo')}</small></span>` : t('install')}</button>` : '');
+  const paintFull = () => {
+    const word = t(isFull() ? 'exitFull' : 'fullScreen');
+    ui.querySelectorAll('[data-a=full]').forEach((e) => { if (e.classList.contains('sq')) { e.innerHTML = ICON[isFull() ? 'shrink' : 'expand']; e.setAttribute('aria-label', word); } else e.textContent = word; });
+    hud.bars();
+  };
+  const flipFull = () => { store.full = !isFull(); save(); void setFull(store.full); };
+  document.addEventListener('fullscreenchange', paintFull);
+  hud.onFull = flipFull;
+  onInstallChange(() => { if (ui.querySelector('.home')) home(); });
+  ui.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLElement>('[data-a]')?.dataset.a;
+    if (a === 'full') flipFull();
+    else if (a === 'install') void install().then((how) => { if (how !== 'asked') installSteps(how); }, () => installSteps('menu'));
+  });
+
+  function installSteps(how: 'ios' | 'menu') {
+    show(`<section class="panel"><header><button class="sq" data-a="back" aria-label="${t('close')}">${ICON.back}</button><h2>${t('install')}</h2></header>
+      ${how === 'ios' ? `<p class="lead">${t('iosFull')}</p>` : ''}<p class="lead"><b>${t(how === 'ios' ? 'iosSteps' : 'menuSteps')}</b></p></section>`);
+    on('[data-a=back]', home);
+  }
 
   // ---- dashboard ----
 
@@ -61,8 +87,8 @@ export async function start(loader: Loader, street: Blob, voices: Blob | null) {
     const d = daily(), days = streak(), best = store.best[store.world], kind = KINDS.find((k) => k[0] === store.play)!;
     const facts = [days > 1 ? `<span>${ICON.flame}${t('days', { n: days })}</span>` : '', best ? `<span>${t('best')} ${best.toLocaleString()}</span>` : ''].join('');
     show(`<section class="home">
-      <header><h1>Shoot or Die</h1><nav><button class="sq" data-a="share" aria-label="${t('share')}">${ICON.share}</button><button class="sq" data-a="settings" aria-label="${t('settings')}">${ICON.gear}</button></nav></header>
-      <div class="hero"><h2>${t(`w${store.world}` as Word)}</h2><p>${t(`w${store.world}i` as Word)}</p><p class="facts">${facts}</p></div>
+      <header><h1>Shoot or Die</h1><nav>${fullButton('sq')}<button class="sq" data-a="share" aria-label="${t('share')}">${ICON.share}</button><button class="sq" data-a="settings" aria-label="${t('settings')}">${ICON.gear}</button></nav></header>
+      <div class="hero"><h2>${t(`w${store.world}` as Word)}</h2><p>${t(`w${store.world}i` as Word)}</p><p class="facts">${facts}</p>${dare ? '' : installButton('get')}</div>
       ${dare ? `<p class="dare">${esc(t('beat', { name: dare.name, n: dare.score.toLocaleString() }))}</p>` : ''}
       <div class="sheet">
         <div class="worlds">${[0, 1, 2, 3, 4].map((w) => `<button data-w="${w}" class="${w === store.world ? 'on' : ''}" aria-pressed="${w === store.world}">${ICON[`w${w as World}`]}${t(`w${w}` as Word)}</button>`).join('')}</div>
@@ -95,7 +121,7 @@ export async function start(loader: Loader, street: Blob, voices: Blob | null) {
     const slide = (k: Key, w: Word, lo: number, hi: number) => `<div class="row"><label for="s-${k}">${t(w)}</label><input type="range" id="s-${k}" data-num="${k}" min="${lo}" max="${hi}" step="0.05" value="${store[k] as number}"></div>`;
     const seg = (k: Key, w: Word, o: [string, Word][], note?: Word) => `<div class="row"><span>${t(w)}</span><div class="seg" role="group" aria-label="${t(w)}">${o.map(([v, n]) => `<button data-seg="${k}" data-v="${v}" class="${store[k] === v ? 'on' : ''}" aria-pressed="${store[k] === v}">${t(n)}</button>`).join('')}</div>${note ? `<small>${t(note)}</small>` : ''}</div>`;
     show(`<section class="panel"><header><button class="sq" data-a="back" aria-label="${t('close')}">${ICON.back}</button><h2>${t('settings')}</h2></header>
-      <button class="wide" data-a="edit">${t('buttons')}</button>
+      <button class="wide" data-a="edit">${t('buttons')}</button>${installButton('wide pale')}
       ${slide('look', 'lookSpeed', 0.4, 2.2)}${flag('gyro', 'gyro')}${flag('assist', 'assist')}
       ${seg('finder', 'finder', [['fast', 'fast'], ['sharp', 'sharp']], 'finderInfo')}
       ${seg('quality', 'graphics', [['saver', 'saver'], ['auto', 'auto'], ['max', 'max']])}
@@ -147,7 +173,7 @@ export async function start(loader: Loader, street: Blob, voices: Blob | null) {
   async function begin(o: Round) {
     const motion = gyro.start(); // iPhone only allows this straight from the tap
     g.sound.unlock();
-    if (touch && !document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    if (touch && store.full) void setFull(true);
     if (history.state !== 'play') history.pushState('play', '');
     const cold = !practice && (!camera || (o.play !== 'solo' && (!finder || finder.model !== store.finder)));
     if (cold) {
@@ -184,6 +210,8 @@ export async function start(loader: Loader, street: Blob, voices: Blob | null) {
     inGame(true);
     g.begin(practice ? { ...o, play: 'solo' } : o);
     g.sound.say('go');
+    // Asking for the camera can throw the player out of full screen. The first tap of the round puts it back.
+    if (touch && store.full && !isFull()) addEventListener('pointerup', () => { if (g.live && store.full) void setFull(true); }, { once: true, capture: true });
     toast(t(o.play === 'friend' ? 'onlyTwo' : 'look'));
   }
 
@@ -198,7 +226,6 @@ export async function start(loader: Loader, street: Blob, voices: Blob | null) {
     if (mate) net.send(mate.id, { t: 'bye' });
     stopMatch();
     practice = false;
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     if (history.state === 'play') history.back(); else home();
   }
 
@@ -206,7 +233,7 @@ export async function start(loader: Loader, street: Blob, voices: Blob | null) {
     if (!g.live || g.paused) return;
     g.firing = false;
     if (g.round.play !== 'friend') g.paused = true; // a duel does not wait
-    show(`<section class="panel halt"><header><h2>Shoot or Die</h2></header><button class="wide" data-a="resume">${t('resume')}</button><button class="wide pale" data-a="settings">${t('settings')}</button><button class="wide pale" data-a="end">${t('end')}</button></section>`);
+    show(`<section class="panel halt"><header><h2>Shoot or Die</h2></header><button class="wide" data-a="resume">${t('resume')}</button>${fullButton('wide pale')}<button class="wide pale" data-a="settings">${t('settings')}</button><button class="wide pale" data-a="end">${t('end')}</button></section>`);
     on('[data-a=resume]', resume);
     on('[data-a=settings]', () => settings(() => { g.paused = false; pause(); }));
     on('[data-a=end]', () => { g.paused = false; g.finish('quit', true); });

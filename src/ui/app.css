@@ -16,7 +16,7 @@
 /* dashboard */
 .home{display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);padding-top:env(safe-area-inset-top)}
 .home header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 0}
-.home h1{font-size:40px;text-shadow:0 2px 10px rgba(0,0,0,.6);padding-top:6px}
+.home h1{white-space:nowrap;font-size:min(40px,calc(23vw - 48px));text-shadow:0 2px 10px rgba(0,0,0,.6);padding-top:6px}
 .home nav{display:flex;gap:8px}
 .facts{display:flex;gap:16px;font-weight:600;padding-top:6px;text-shadow:0 1px 6px #000}.facts span{display:flex;gap:5px;align-items:center}.facts svg{width:19px!important;height:19px!important;color:var(--y)}
 .hero{padding:14px 18px 0;text-shadow:0 2px 14px rgba(0,0,0,.7);touch-action:pan-y;height:100%;display:flex;flex-direction:column}
@@ -24,6 +24,8 @@
 .hero p:not(.facts){font-size:19px;font-weight:600;animation:in .42s .05s both cubic-bezier(.2,.9,.25,1)}
 @keyframes in{from{translate:-34px 0;opacity:0}}
 [dir=rtl] .hero>*{animation-name:in2}@keyframes in2{from{translate:34px 0;opacity:0}}
+.get{margin-top:auto;margin-bottom:14px;align-self:flex-start;max-width:100%;display:flex;align-items:center;gap:12px;text-align:start;background:var(--k)!important;padding:8px 16px 8px 12px!important;min-height:52px;font-size:15px!important;line-height:1.25!important;text-shadow:none}.get{flex:none}.get small{font-size:15px}.get svg{flex:none;color:var(--y)}.get b{display:block;font:600 25px/1 Teko,Mukta,sans-serif;color:var(--y);padding-top:3px}
+.lead{font-size:20px;line-height:1.45;padding-bottom:14px;max-width:34em}
 .sheet{background:var(--y);color:var(--k);padding:30px 18px calc(16px + env(safe-area-inset-bottom));display:grid;gap:14px;position:relative;align-content:center}
 .sheet::before,.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-conic-gradient(var(--k) 0 25%,var(--y) 0 50%) 0 0/14px 14px}
 .worlds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
@@ -83,7 +85,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:34px;background:var(--k);b
 #toast{position:fixed;left:50%;bottom:31%;translate:-50% 0;z-index:40;background:var(--y);color:var(--k);font:600 24px/1.1 Teko,Mukta,sans-serif;padding:11px 16px 7px;opacity:0;pointer-events:none;transition:opacity .2s;text-align:center;max-width:88vw}
 #toast.on{opacity:1}
 
-@media(orientation:landscape){
+@media(orientation:portrait) and (max-height:700px){.get{min-height:46px;padding-block:4px!important}.get small{display:none}}
+@media(orientation:landscape){.home h1{font-size:clamp(22px,calc((min(58vw,100vw - 352px) - 208px)/4.25),40px)}
 .home{grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(352px,42%)}.home header{grid-area:1/1;padding-inline-start:calc(18px + env(safe-area-inset-left))}
 .hero{grid-area:2/1;padding-inline-start:calc(18px + env(safe-area-inset-left))}.hero h2{font-size:clamp(84px,15vw,200px)}
 .sheet{grid-area:1/2/3/3;padding:16px calc(18px + env(safe-area-inset-right)) 12px 32px;gap:clamp(6px,2.200vh,18px);overflow-y:auto}.sheet::before{right:auto;bottom:0;height:auto;width:14px}

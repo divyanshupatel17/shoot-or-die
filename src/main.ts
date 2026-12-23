@@ -4,6 +4,7 @@ import '@fontsource/mukta/400.css';
 import '@fontsource/mukta/600.css';
 import './ui/app.css';
 import './ui/hud.css';
+import './shell'; // listens for the install offer from the first moment
 import { guessLang, setLang, t } from './i18n';
 import { fetchBytes, Loader } from './ui/loader';
 

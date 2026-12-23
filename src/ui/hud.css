@@ -15,8 +15,8 @@
 .rs .ring{inset:-1.2cqmin;width:auto;height:auto;rotate:-90deg;opacity:0}
 .rs .b .ring{position:absolute;width:calc(100% + 2.4cqmin);height:calc(100% + 2.4cqmin)}
 .rs .count{right:-1.5cqmin;top:-1.5cqmin;font-size:6.2cqmin;background:var(--r);width:6.6cqmin;height:6.6cqmin;border-radius:50%;text-align:center;padding-top:.8cqmin;text-shadow:none!important}
-.rs .world,.rs .pause{width:11.5cqmin;border-width:.35cqmin}
-.rs .world{left:5cqmin;top:27cqmin}.rs .pause{left:19cqmin;top:27cqmin}
+.rs .world,.rs .pause,.rs .full{width:11.5cqmin;border-width:.35cqmin}
+.rs .world{left:5cqmin;top:27cqmin}.rs .pause{left:19cqmin;top:27cqmin}.rs .full{left:33cqmin;top:27cqmin}
 .rs [hidden]{display:none}
 .rs .chips{right:23cqmin;bottom:43cqmin;display:grid;gap:1cqmin}
 .rs .chip{position:static;font-size:6cqmin;line-height:1;background:rgba(14,14,10,.62);border:0;border-radius:1.2cqmin;width:13cqmin;padding:1.3cqmin 0 .7cqmin;text-align:center}
@@ -77,5 +77,5 @@
 @container (max-aspect-ratio:1/1){
 .rs .fire{width:25cqmin;right:9cqmin;bottom:36cqmin}.rs .scope{right:6cqmin;bottom:67cqmin}.rs .chips{right:25cqmin;bottom:72cqmin}
 .rs .reload{right:40cqmin;bottom:32cqmin}.rs .fire2{left:7cqmin;bottom:62cqmin}.rs .heal{left:8cqmin;bottom:36cqmin}
-.rs .slots{bottom:13cqmin}.rs .hp{bottom:7.5cqmin}.rs .compass{top:5cqmin;width:66cqmin}.rs .radar{top:17cqmin}.rs .stat{top:17cqmin}.rs .world,.rs .pause{top:41cqmin}.rs .combo{top:24%}.rs .msg{bottom:88cqmin}}
+.rs .slots{bottom:13cqmin}.rs .hp{bottom:7.5cqmin}.rs .compass{top:5cqmin;width:66cqmin}.rs .radar{top:17cqmin}.rs .stat{top:17cqmin}.rs .world,.rs .pause,.rs .full{top:41cqmin}.rs .combo{top:24%}.rs .msg{bottom:88cqmin}}
 @media(prefers-reduced-motion:reduce){.rs .b{transition:none}.rs .clock.low{animation:none}}

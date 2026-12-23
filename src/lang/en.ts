@@ -14,6 +14,7 @@ const en = {
   reloading: 'Reloading', healing: 'Healing', alone: 'Nobody around. Sending bots.', look: 'Look where you walk',
   loading: 'Loading', loadCam: 'Opening camera', loadFind: 'Loading person finder', loadWarm: 'Warming up',
   f0: 'Robot', f1: 'Ghost', f2: 'Blocker', f3: 'Zombie', f4: 'Robot',
+  fullScreen: 'Full screen', exitFull: 'Exit full screen', install: 'Install', installInfo: 'Opens full screen from your home screen', iosFull: 'iPhone only hides the browser bars when you open the game from its own icon.', iosSteps: 'Tap Share, then Add to Home Screen.', menuSteps: 'Open the browser menu, then tap Install app or Add to Home screen.',
   settings: 'Settings', yourName: 'Your name', language: 'Language', buttons: 'Move and resize buttons', lookSpeed: 'Look speed', gyro: 'Move phone to aim', assist: 'Aim assist',
   finder: 'Person finder', fast: 'Fast', sharp: 'Sharp', finderInfo: 'Sharp sees people better but needs a strong phone and 12 MB more.',
   graphics: 'Graphics', auto: 'Auto', saver: 'Battery saver', max: 'Max', sfx: 'Effects', voice: 'Voices', swear: 'Swearing', bleep: 'Bleeped', full: 'Full', off: 'Off',
