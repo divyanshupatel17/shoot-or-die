@@ -68,7 +68,7 @@ Pick something from the roadmap, or tell me what broke and on which phone. [Issu
 
 **Divyanshu Patel**, with Claude Opus 5.6.
 
-[X @divyanshu_xoxo](https://x.com/divyanshu_xoxo) · [divyanshupatel.com](https://divyanshupatel.com) · [LinkedIn](https://www.linkedin.com/in/patel-divyanshu) · [Instagram](https://www.instagram.com/patel_divyanshu_) · [More small games](https://play.divyanshupatel.com)
+[X @divyanshu_me](https://x.com/divyanshu_me) · [divyanshupatel.com](https://divyanshupatel.com) · [LinkedIn](https://www.linkedin.com/in/patel-divyanshu) · [Instagram](https://www.instagram.com/patel_divyanshu_) · [More small games](https://play.divyanshupatel.com)
 
 ## Licence and credits
 
